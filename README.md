@@ -330,20 +330,24 @@ In my final project, as requested, I implemented a **Self-Organizing Map (SOM)**
 
 ### Training Schedule
 
-| Parameter | Value / Formula |
-|---|---|
-| Epochs | $300$ |
-| Initial neighborhood width ($W_0$) | $8$ |
-| Learning rate ($\eta$) | Linear decay from $a_{\max} = 0.9$ to $a_{\min} = 0.1$ |
-| Width time constant ($T_w$) | $T_w = \dfrac{\text{epochs}}{\ln W_0}$ |
-| Neighborhood variance ($\sigma^2(t)$) | $\sigma^2(t) = \left(W_0 \, e^{-t / T_w}\right)^2$ |
+| Parameter | Symbol | Value / Formula |
+|---|---|---|
+| Epochs | — | $300$ |
+| Initial neighborhood width | $W_0$ | $8$ |
+| Learning rate | $\eta(t)$ | Linear decay from $a_{\max} = 0.9$ to $a_{\min} = 0.1$ |
+| Width time constant | $T_w$ | $T_w = \dfrac{\text{epochs}}{\ln W_0}$ |
+| Neighborhood variance | $\sigma^2(t)$ | $\sigma^2(t) = \left(W_0 \, e^{-t / T_w}\right)^2$ |
 
 ### Algorithm per Iteration
 
-1. **Sample:** pick a random input vector $x$ from the dataset.
-2. **Winner selection:** identify the neuron whose weight vector is closest to $x$ by Euclidean distance — the **Best Matching Unit (BMU)**.
-3. **Neighborhood function:** $h_{c,i} = 1$ for the winner, and $h_{c,i} = \exp\!\left(-\dfrac{d_{c,i}^2}{2\sigma^2(t)^2}\right)$ for every other neuron, where $d_{c,i}$ is the squared grid distance between neuron $i$ and the winner.
-4. **Weight update:** $w_i \leftarrow w_i + \eta(t)\,h_{c,i}\,(x - w_i)$ for every neuron in the grid.
+| Step | Description | Formula |
+|:---:|---|---|
+| **1** | **Sample:** pick a random input vector $x$ from the dataset. | — |
+| **2** | **Winner selection:** find the neuron whose weight vector is closest to $x$ by Euclidean distance — the **Best Matching Unit (BMU)**. | — |
+| **3** | **Neighborhood function:** $h_{c,i} = 1$ for the winner; for every other neuron, the activation decays with grid distance $d_{c,i}$ from the winner. | $h_{c,i} = \exp\left(-\dfrac{d_{c,i}^{2}}{2\sigma^{2}(t)}\right)$ |
+| **4** | **Weight update:** move every neuron's weight vector toward the input, scaled by the learning rate and neighborhood activation. | $w_i \leftarrow w_i + \eta(t)\,h_{c,i}\,(x - w_i)$ |
+
+where $d_{c,i}$ is the squared grid distance between neuron $i$ and the winning neuron, and $\sigma^{2}(t)$ is the neighborhood variance from the schedule above.
 
 ### Visualization
 
