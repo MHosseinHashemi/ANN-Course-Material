@@ -271,22 +271,20 @@ In this assignment, I implemented a **Radial Basis Function (RBF) network** from
 
 ### RBF Network Construction
 
-- **Centers:** `k = 3` clusters computed on the training set with `kmeans`.
-- **Dispersion (σ):** Derived from the maximum pairwise center distance as
-  $$\sigma = \frac{d_{\max}}{\sqrt{2k}}$$
-  applied uniformly to all kernels.
-- **Hidden-layer activations (Gaussian kernels):**
-  $$\varphi_j(x) = \exp\!\left(-\frac{\|x - C_j\|^2}{2\sigma_j^2}\right)$$
-- **Output weights:** Closed-form least-squares solution
-  $$W = \Phi^{+}\,Y$$
-  where $\Phi$ is the training-set kernel matrix and $Y$ is the one-hot label matrix ($\Phi^{+}$ = Moore–Penrose pseudoinverse).
+| Component | Formula / Setup |
+|---|---|
+| **Centers** | $k = 3$ clusters computed on the training set with `kmeans` |
+| **Dispersion** ($\sigma$) | $\sigma = \dfrac{d_{\max}}{\sqrt{2k}}$ — applied uniformly to all kernels |
+| **Hidden-layer activation** | $\varphi_j(x) = \exp\!\left(-\dfrac{\lVert x - C_j \rVert^2}{2\sigma_j^2}\right)$ |
+| **Output weights** | $W = \Phi^{+} Y$ — where $\Phi$ is the training-set kernel matrix, $Y$ is the one-hot label matrix, and $\Phi^{+}$ is the Moore–Penrose pseudoinverse |
 
 ### Prediction and Evaluation
 
 - I computed test-set kernels against the same centers and dispersions.
 - I passed outputs through **softmax** and selected the class with the highest probability via `max`.
-- Accuracy is reported as:
-  $$\text{Accuracy} = \frac{\text{correct predictions}}{\text{test samples}} \times 100$$
+- Final accuracy:
+
+$$\text{Accuracy} = \frac{\text{correct predictions}}{\text{test samples}} \times 100$$
 
 ### Visualizations
 
@@ -332,24 +330,20 @@ In my final project, as requested, I implemented a **Self-Organizing Map (SOM)**
 
 ### Training Schedule
 
-- **Epochs:** `300`
-- **Initial neighborhood width:** `8`
-- **Learning rate:** decays linearly from `a_max = 0.9` to `a_min = 0.1`
-- **Width decay:** exponential, with time constant
-  $$t_{\text{width}} = \frac{\text{epochs}}{\ln(\text{width\_initial})}$$
-  so the variance
-  $$\sigma^2(t) = \big(\text{width\_initial} \cdot e^{-t/t_{\text{width}}}\big)^2$$
-  shrinks smoothly over training.
+| Parameter | Value / Formula |
+|---|---|
+| Epochs | $300$ |
+| Initial neighborhood width ($W_0$) | $8$ |
+| Learning rate ($\eta$) | Linear decay from $a_{\max} = 0.9$ to $a_{\min} = 0.1$ |
+| Width time constant ($T_w$) | $T_w = \dfrac{\text{epochs}}{\ln W_0}$ |
+| Neighborhood variance ($\sigma^2(t)$) | $\sigma^2(t) = \left(W_0 \, e^{-t / T_w}\right)^2$ |
 
 ### Algorithm per Iteration
 
-1. **Sample** a random input vector $x$ from the dataset.
-2. **Winner selection:** compute the Euclidean distance from $x$ to every neuron's weight vector; the neuron with the minimum distance is the **Best Matching Unit (BMU)**.
-3. **Neighborhood function:** $h_{c,i} = 1$ for the winner; for all other neurons,
-   $$h_{c,i} = \exp\!\left(-\frac{d_{c,i}^2}{2\sigma^2(t)^2}\right)$$
-   where $d_{c,i}$ is the squared grid distance between neuron $i$ and the winner.
-4. **Weight update** for every neuron:
-   $$w_i \leftarrow w_i + \eta(t)\,h_{c,i}\,(x - w_i)$$
+1. **Sample:** pick a random input vector $x$ from the dataset.
+2. **Winner selection:** identify the neuron whose weight vector is closest to $x$ by Euclidean distance — the **Best Matching Unit (BMU)**.
+3. **Neighborhood function:** $h_{c,i} = 1$ for the winner, and $h_{c,i} = \exp\!\left(-\dfrac{d_{c,i}^2}{2\sigma^2(t)^2}\right)$ for every other neuron, where $d_{c,i}$ is the squared grid distance between neuron $i$ and the winner.
+4. **Weight update:** $w_i \leftarrow w_i + \eta(t)\,h_{c,i}\,(x - w_i)$ for every neuron in the grid.
 
 ### Visualization
 
@@ -374,4 +368,3 @@ In my final project, as requested, I implemented a **Self-Organizing Map (SOM)**
 
 - **Deep Learning Toolbox** required for Assignment 4 (`fitnet`, `trainrp`, `perform`).
 - **Statistics and Machine Learning Toolbox** required for Assignment 5 (`kmeans`, `cvpartition`, `gscatter`).
-
