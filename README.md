@@ -293,11 +293,11 @@ In this assignment, I implemented a **Radial Basis Function (RBF) network** from
 <table>
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/11552eca-8172-47fa-bcb4-1c756ed07363" width="420" alt="Sepal Length vs. Sepal Width scatter"><br>
+      <img src="https://github.com/user-attachments/assets/11552eca-8172-47fa-bcb4-1c756ed07363" width="420" alt="Petal Length vs. Petal Width scatter"><br>
       <sub><b>Figure 1 — Petal Length vs. Petal Width</b></sub>
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/72d6ce45-b2f4-4793-83f1-a5728cd86c94" width="420" alt="Petal Length vs. Petal Width scatter"><br>
+      <img src="https://github.com/user-attachments/assets/72d6ce45-b2f4-4793-83f1-a5728cd86c94" width="420" alt="Sepal Length vs. Sepal Width scatter"><br>
       <sub><b>Figure 2 — Sepal Length vs. Sepal Width</b></sub>
     </td>
   </tr>
@@ -307,8 +307,6 @@ In this assignment, I implemented a **Radial Basis Function (RBF) network** from
   <img src="https://github.com/user-attachments/assets/393a3f3c-a4dd-4c2d-9662-d68128bf3d6e" width="560" alt="K-means cluster regions over Petal Length–Width plane"><br>
   <sub><b>Figure 3 — K-means cluster regions over the Petal Length–Width plane, with training samples overlaid</b></sub>
 </p>
-
-
 
 ### Notes
 
@@ -324,7 +322,7 @@ In this assignment, I implemented a **Radial Basis Function (RBF) network** from
 
 ### Overview
 
-In final project, as requested I implemented a **Self-Organizing Map (SOM)** from scratch to cluster the **Iris dataset** (all four numeric features) into an unsupervised topological map. I trained a 2D grid of neurons competitively so that similar samples activate nearby neurons, producing an ordered, topology-preserving representation of the data.
+In my final project, as requested, I implemented a **Self-Organizing Map (SOM)** from scratch to cluster the **Iris dataset** (all four numeric features) into an unsupervised topological map. I trained a 2D grid of neurons competitively so that similar samples activate nearby neurons, producing an ordered, topology-preserving representation of the data.
 
 ### Network Structure
 
@@ -355,7 +353,9 @@ In final project, as requested I implemented a **Self-Organizing Map (SOM)** fro
 
 ### Visualization
 
-<img width="1920" height="971" alt="SOM" src="https://github.com/user-attachments/assets/4e7cdeb3-6f62-4af1-9ffc-820005cbd31d" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4e7cdeb3-6f62-4af1-9ffc-820005cbd31d" width="840" alt="SOM grid unfolding over the Iris feature space">
+</p>
 
 - **Figure 1:** The Iris dataset plotted on the first two features (Sepal Length vs. Sepal Width) as the reference point cloud.
 - I overlaid the SOM grid **in feature space** (first two weight dimensions), drawing grid lines between neighboring neurons.
@@ -371,6 +371,7 @@ In final project, as requested I implemented a **Self-Organizing Map (SOM)** fro
 ---
 
 ## Requirements
+
 - **Deep Learning Toolbox** required for Assignment 4 (`fitnet`, `trainrp`, `perform`).
 - **Statistics and Machine Learning Toolbox** required for Assignment 5 (`kmeans`, `cvpartition`, `gscatter`).
 
